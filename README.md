@@ -1,0 +1,39 @@
+# Thunderbird Catppuccin
+
+Catppuccin Mocha Mauve for Thunderbird, with rounded shapes like Firefox's.
+
+![Thunderbird with the theme and rounded tabs, search bar and message cards](assets/screenshot.png)
+
+There are two add-ons, and Thunderbird keeps both up to date from this repository:
+
+- **Theme** (`theme/`): the official Catppuccin theme, plus a colour it misses for the bar above the message list.
+- **Tweaks** (`extension/`): colours for menus and the Settings page, which themes can't reach, and the Firefox-style tabs, search bars, buttons and cards.
+
+## Install
+
+1. Download [`theme.xpi`](dist/theme.xpi) and [`extension.xpi`](dist/extension.xpi).
+2. In Thunderbird, open **Add-ons and Themes**, click the gear icon and choose **Install Add-on From File…**
+3. Pick each file and confirm.
+
+The theme uses the same add-on ID as the official one, so it replaces it. To undo everything, remove both add-ons.
+
+Tested on Thunderbird 162 on Linux.
+
+## Release a change
+
+1. Edit the files in `theme/` or `extension/`.
+2. Raise `version` in that folder's `manifest.json`.
+3. Run `./build.py`.
+4. Commit everything, including `dist/` and `updates.json`, and push to `main`.
+
+Thunderbird checks for updates about once a day. To check right away, use **Check for Updates** in the gear menu. Updates only work while this repository is public, because Thunderbird downloads them without signing in.
+
+## Credits
+
+- [Catppuccin](https://github.com/catppuccin/catppuccin) for the colour palette.
+- [catppuccin/thunderbird](https://github.com/catppuccin/thunderbird) for the theme in `theme/`, based on commit [`575ab27`](https://github.com/catppuccin/thunderbird/commit/575ab27). It is MIT licensed, and its licence is in [`theme/LICENSE`](theme/LICENSE). The changes here are the `color_surface_base` colour, the version number and the update address.
+- Mozilla Firefox for the shapes. No Firefox code is included.
+
+This is a personal project and is not affiliated with Catppuccin or Mozilla.
+
+Everything else is under the [MIT licence](LICENSE).

@@ -86,4 +86,43 @@
     border-radius: 10px !important;
     margin-inline: 4px !important;
   }
+
+  /* Message buttons (Reply, Archive...) as flat chips: filled pills without a
+     border that turn mauve on hover */
+  .header-buttons-container {
+    gap: 6px !important;
+  }
+
+  .toolbarbutton-1.message-header-view-button {
+    background-color: #181825 !important;
+    border-color: transparent !important;
+    border-radius: 100px !important;
+    color: #a6adc8 !important;
+    font-weight: 600 !important;
+    overflow: clip !important;
+
+    &:not([is="toolbarbutton-menu-button"]) {
+      padding-inline: 10px !important;
+    }
+
+    & > :is(.toolbarbutton-menubutton-button, .toolbarbutton-menubutton-dropmarker) {
+      background-color: transparent !important;
+      border-color: transparent !important;
+      border-radius: 0 !important;
+      color: inherit !important;
+    }
+
+    & > .toolbarbutton-menubutton-button {
+      padding-inline: 10px 2px !important;
+    }
+
+    & > .toolbarbutton-menubutton-dropmarker {
+      padding-inline: 2px 6px !important;
+    }
+
+    &:not([disabled]):is(:hover, [open]) {
+      background-color: color-mix(in srgb, #cba6f7 10%, #1e1e2e) !important;
+      color: #cba6f7 !important;
+    }
+  }
 }

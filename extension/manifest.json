@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "Catppuccin tweaks",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Catppuccin colours for menus, settings pages and message cards, with Firefox-style rounded shapes.",
   "applications": {
     "gecko": {

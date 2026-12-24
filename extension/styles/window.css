@@ -11,6 +11,17 @@
     --appmenu-button-border-color: #585b70 !important;
   }
 
+  /* Message cards, the filter bar and other surfaces */
+  :root {
+    --color-surface-base: #1e1e2e !important;
+    --color-surface-lower: #181825 !important;
+    --color-surface-subtle: #313244 !important;
+    --color-surface-raised: #313244 !important;
+    --color-surface-deep: #45475a !important;
+    --color-surface-border: #45475a !important;
+    --color-surface-border-intense: #585b70 !important;
+  }
+
   /* ---- Firefox-style shapes ---- */
 
   :root {

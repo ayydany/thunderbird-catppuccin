@@ -1,0 +1,78 @@
+/* Catppuccin Mocha Mauve colours and Firefox-style shapes for the main window.
+ *
+ * Limited to Thunderbird's own pages so it never touches email content.
+ */
+@-moz-document url-prefix("chrome://"), url-prefix("about:") {
+  :is(menupopup, panel):not(.autoscroller) {
+    --panel-background-color: #313244 !important;
+    --panel-text-color: #cdd6f4 !important;
+    --panel-border-color: #585b70 !important;
+    --panel-separator-color: #585b70 !important;
+    --appmenu-button-border-color: #585b70 !important;
+  }
+
+  /* ---- Firefox-style shapes ---- */
+
+  :root {
+    --button-border-radius: 10px !important;
+    --listbox-border-radius: 10px !important;
+  }
+
+  /* Floating, fully rounded tabs without the coloured line on top */
+  #tabs-toolbar {
+    background-image: none !important;
+    background-color: #181825 !important;
+    box-shadow: none !important;
+    padding: 4px 6px !important;
+  }
+
+  .tabmail-tab {
+    border-radius: 12px !important;
+    margin-inline-end: 4px !important;
+    box-shadow: none !important;
+  }
+
+  .tab-line {
+    display: none !important;
+  }
+
+  .tab-background[selected] {
+    background-image: none !important;
+    background-color: #313244 !important;
+  }
+
+  button.tab-close-button {
+    border-radius: 50% !important;
+  }
+
+  /* Pill-shaped search bars, like the address bar */
+  global-search-bar,
+  search-bar {
+    --button-border-radius: 100px !important;
+  }
+
+  /* Keep the text clear of the curved ends without making the bar taller */
+  form:has(> #search-button) > input[type="search"] {
+    padding-inline-start: 14px !important;
+  }
+
+  form:has(> #search-button) > div[aria-hidden] {
+    inset-inline-start: 15px !important;
+  }
+
+  form > #search-button {
+    inset-inline-end: 4px !important;
+  }
+
+  /* Rounded menus and the rows inside them */
+  :is(menupopup, panel):not(.autoscroller) {
+    --panel-border-radius: 12px !important;
+    --panel-menuitem-border-radius: 8px !important;
+  }
+
+  /* Rounded rows in the folder list */
+  #folderTree li > .container {
+    border-radius: 10px !important;
+    margin-inline: 4px !important;
+  }
+}

@@ -1,0 +1,6 @@
+[
+  {
+    "namespace": "catppuccinStyles",
+    "description": "Loads the bundled stylesheets at startup. Has no callable functions."
+  }
+]

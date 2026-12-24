@@ -1,0 +1,93 @@
+/* Catppuccin Mocha Mauve for Thunderbird's Settings page.
+ *
+ * Theme add-ons cannot reach about:preferences, so this fills the gap.
+ */
+@-moz-document url-prefix("about:preferences"),
+               url-prefix("chrome://messenger/content/preferences/") {
+  :root {
+    color-scheme: dark !important;
+    accent-color: #cba6f7 !important;
+
+    /* Page, sidebar and boxes */
+    --background-color-canvas: #1e1e2e !important;
+    --background-color-box: #181825 !important;
+    --background-color-box-info: #313244 !important;
+    --sidebar-background: #181825 !important;
+    --layout-background-0: #1e1e2e !important;
+    --layout-background-1: #181825 !important;
+    --layout-background-2: #313244 !important;
+    --layout-background-3: #313244 !important;
+    --layout-background-4: #45475a !important;
+    --color-surface-base: #1e1e2e !important;
+    --color-surface-lower: #181825 !important;
+    --color-surface-subtle: #313244 !important;
+    --color-surface-raised: #313244 !important;
+    --color-surface-deep: #45475a !important;
+
+    /* Text */
+    --text-color: #cdd6f4 !important;
+    --text-color-deemphasized: #a6adc8 !important;
+    --text-color-list-item-hover: #cdd6f4 !important;
+    --text-color-accent-primary-selected: #11111b !important;
+    --layout-color-0: #cdd6f4 !important;
+    --layout-color-1: #cdd6f4 !important;
+    --layout-color-2: #bac2de !important;
+    --layout-color-3: #a6adc8 !important;
+    --color-text-base: #cdd6f4 !important;
+    --color-text-secondary: #bac2de !important;
+    --color-text-muted: #a6adc8 !important;
+    --icon-color: #cdd6f4 !important;
+
+    /* Borders */
+    --border-color: #45475a !important;
+    --border-color-interactive: #585b70 !important;
+    --layout-border-0: #313244 !important;
+    --layout-border-1: #45475a !important;
+    --layout-border-2: #585b70 !important;
+    --color-surface-border: #45475a !important;
+    --color-surface-border-intense: #585b70 !important;
+
+    /* Accent */
+    --selected-item-color: #cba6f7 !important;
+    --selected-item-text-color: #11111b !important;
+    --color-accent-primary: #cba6f7 !important;
+    --color-accent-primary-hover: #d5b8f9 !important;
+    --color-accent-primary-active: #b4befe !important;
+    --color-accent-primary-selected: #cba6f7 !important;
+    --background-color-list-item-hover: #313244 !important;
+    --focus-outline-color: #cba6f7 !important;
+    --link-color: #89b4fa !important;
+    --link-color-hover: #b4befe !important;
+    --link-color-active: #b4befe !important;
+
+    /* Buttons, menus and fields */
+    --button-background-color: #313244 !important;
+    --button-background-color-hover: #45475a !important;
+    --button-background-color-active: #585b70 !important;
+    --button-text-color: #cdd6f4 !important;
+    --button-text-color-hover: #cdd6f4 !important;
+    --button-text-color-active: #cdd6f4 !important;
+    --button-text-color-primary: #11111b !important;
+    --button-text-color-primary-hover: #11111b !important;
+    --button-text-color-primary-active: #11111b !important;
+    --button-border-color: #45475a !important;
+    --input-text-color: #cdd6f4 !important;
+    --input-border-color: #585b70 !important;
+  }
+
+  /* Firefox-style shapes */
+  :root {
+    --button-border-radius: 10px !important;
+    --border-radius-medium: 10px !important;
+    --input-search-border-radius: 100px !important;
+  }
+
+  .category,
+  .sidebar-footer-link {
+    border-radius: 10px !important;
+  }
+
+  #searchInput {
+    border-radius: 100px !important;
+  }
+}

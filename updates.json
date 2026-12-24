@@ -12,9 +12,9 @@
     "catppuccin-tweaks@ayydany.com": {
       "updates": [
         {
-          "version": "1.0.1",
+          "version": "1.0.3",
           "update_link": "https://raw.githubusercontent.com/ayydany/thunderbird-catppuccin/main/dist/extension.xpi",
-          "update_hash": "sha256:d31eb4c51ab4575ba43b4565d204cc9079bc83b17226848220eb3ff9ae14a9e2"
+          "update_hash": "sha256:300a03fcec809d309a5181d1980971a1e81a79dc1530ad99c0c770aaecdc7d91"
         }
       ]
     }

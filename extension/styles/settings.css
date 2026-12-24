@@ -1,9 +1,12 @@
-/* Catppuccin Mocha Mauve for Thunderbird's Settings page.
+/* Catppuccin Mocha Mauve for Settings, Accounts, and Add-ons and Themes.
  *
- * Theme add-ons cannot reach about:preferences, so this fills the gap.
+ * Theme add-ons cannot reach these pages, so this fills the gap.
  */
 @-moz-document url-prefix("about:preferences"),
-               url-prefix("chrome://messenger/content/preferences/") {
+               url-prefix("about:accountsettings"),
+               url-prefix("about:addons"),
+               url-prefix("chrome://messenger/content/preferences/"),
+               url-prefix("chrome://messenger/content/am-") {
   :root {
     color-scheme: dark !important;
     accent-color: #cba6f7 !important;

@@ -7,7 +7,7 @@ Catppuccin Mocha Mauve for Thunderbird, with rounded shapes like Firefox's.
 There are two add-ons, and Thunderbird keeps both up to date from this repository:
 
 - **Theme** (`theme/`): the official Catppuccin theme, plus a colour it misses for the bar above the message list.
-- **Tweaks** (`extension/`): colours for menus and the Settings page, which themes can't reach, and the Firefox-style tabs, search bars, buttons and cards.
+- **Tweaks** (`extension/`): colours for menus, message cards and the settings pages, which the theme can't fully reach, plus Firefox-style tabs and search bars and chip-style message buttons.
 
 ## Install
 

@@ -1,0 +1,106 @@
+/* Catppuccin Mocha Mauve for the Quick Folder Move extension.
+ *
+ * api/styles.js replaces ADDON_HOST with the extension's address, which is
+ * different on every install.
+ */
+@-moz-document url-prefix("moz-extension://ADDON_HOST/popup/"),
+               url-prefix("moz-extension://ADDON_HOST/options/") {
+  :root {
+    color-scheme: dark !important;
+    accent-color: #cba6f7 !important;
+    --menu-background-color: #1e1e2e !important;
+    --menu-color: #cdd6f4 !important;
+    --item-list-background: #313244 !important;
+    --item-list-color: #cdd6f4 !important;
+    --item-list-focus: #cba6f7 !important;
+  }
+
+  /* Folder and tag lists */
+  .search-input {
+    border-color: #585b70 !important;
+    border-radius: 100px !important;
+    padding-inline: 14px !important;
+
+    &:focus-visible {
+      border-color: #cba6f7 !important;
+      outline: none !important;
+    }
+  }
+
+  .item,
+  .header-item {
+    border-radius: 8px !important;
+  }
+
+  .item.selected {
+    color: #11111b !important;
+
+    /* Pale folder icons vanish on mauve. Tag icons (inline SVG) stay as is. */
+    & > .icon:not(:has(svg)) {
+      filter: brightness(0) !important;
+    }
+  }
+}
+
+@-moz-document url-prefix("moz-extension://ADDON_HOST/popup/") {
+  /* Move, Copy, Go to and Tag as flat chips, like the message buttons */
+  .action-buttons {
+    gap: 4px !important;
+    margin-bottom: 4px !important;
+  }
+
+  .action-buttons label {
+    background-color: #313244 !important;
+    border-color: transparent !important;
+    border-radius: 10px !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+  }
+
+  .action-buttons input:hover + label {
+    background-color: #45475a !important;
+  }
+
+  .action-buttons input:checked + label {
+    background-color: #cba6f7 !important;
+    color: #11111b !important;
+  }
+
+  .warning {
+    background-color: #f9e2af !important;
+    border-radius: 10px !important;
+    color: #11111b !important;
+  }
+}
+
+@-moz-document url-prefix("moz-extension://ADDON_HOST/options/") {
+  body,
+  .overflow folder-list {
+    background-color: #1e1e2e !important;
+    color: #cdd6f4 !important;
+  }
+
+  fieldset {
+    border-color: #45475a !important;
+    border-radius: 10px !important;
+  }
+
+  button {
+    background-color: #313244 !important;
+    border-radius: 10px !important;
+    color: #cdd6f4 !important;
+
+    &:hover {
+      background-color: #45475a !important;
+      box-shadow: none !important;
+    }
+  }
+
+  select,
+  input[type="number"] {
+    background-color: #313244 !important;
+    border-color: #585b70 !important;
+    border-radius: 10px !important;
+    color: #cdd6f4 !important;
+  }
+}

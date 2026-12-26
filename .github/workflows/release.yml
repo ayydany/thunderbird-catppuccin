@@ -1,0 +1,43 @@
+name: Release
+
+# Publishes a GitHub release for each add-on whose version has none yet, with
+# its .xpi attached. The two add-ons are versioned separately, so their tags
+# are theme-vX.Y.Z and extension-vX.Y.Z.
+#
+# Installed copies do not use these releases. They update from updates.json
+# and dist/ on main.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "dist/**"
+      - "*/manifest.json"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+
+      - name: Check that dist/ and updates.json are up to date
+        run: ./build.py --check
+
+      - name: Publish missing releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: scripts/release-addons.sh

@@ -26,6 +26,8 @@ Tested on Thunderbird 162 on Linux.
 3. Run `./build.py`.
 4. Commit everything, including `dist/` and `updates.json`, and push to `main`.
 
+Once the change is on `main`, a workflow (`.github/workflows/release.yml`) publishes a GitHub release for each add-on with a new version, tagged `theme-vX.Y.Z` or `extension-vX.Y.Z`, with the `.xpi` attached. Installed copies don't use those releases: they update from `updates.json` and `dist/` on `main`.
+
 Thunderbird checks for updates about once a day. To check right away, use **Check for Updates** in the gear menu. Updates only work while this repository is public, because Thunderbird downloads them without signing in.
 
 ## Credits

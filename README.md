@@ -9,6 +9,8 @@ There are two add-ons, and Thunderbird keeps both up to date from this repositor
 - **Theme** (`theme/`): the official Catppuccin theme, plus a colour it misses for the bar above the message list.
 - **Tweaks** (`extension/`): colours for menus, message cards and the settings pages, which the theme can't fully reach, plus Firefox-style tabs and search bars and chip-style message buttons.
 
+The tweaks also theme the popup and settings of [Quick Folder Move](https://addons.thunderbird.net/thunderbird/addon/quick-folder-move/), if you have it. An update to that extension could break its styles; tested with 3.3.0.
+
 ## Install
 
 1. Download [`theme.xpi`](dist/theme.xpi) and [`extension.xpi`](dist/extension.xpi).

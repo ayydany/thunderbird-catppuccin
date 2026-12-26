@@ -13,6 +13,7 @@ Two Thunderbird add-ons that update themselves from the `main` branch.
 - Keep each stylesheet inside its `@-moz-document` block, so it never touches email content.
 - `:host()` does not match in user stylesheets. Plain selectors do match inside shadow roots.
 - Do not add coloured edge or stripe borders.
+- To style another extension, add its ID to `ADDON_SHEETS` in `api/styles.js` and use `moz-extension://ADDON_HOST/` in the stylesheet. Its address changes with every install, so never hardcode it or match all of `moz-extension://`.
 
 ## Testing
 

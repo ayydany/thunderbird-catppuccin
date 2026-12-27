@@ -1,7 +1,5 @@
 # Thunderbird Catppuccin
 
-[![Buy me a coffee](https://img.shields.io/badge/Buy_me_a_coffee-cba6f7?logo=buymeacoffee&logoColor=1e1e2e)](https://buymeacoffee.com/ayydany)
-
 Catppuccin Mocha Mauve for Thunderbird, with rounded shapes like Firefox's.
 
 ![Thunderbird with the theme and rounded tabs, search bar and message cards](assets/screenshot.png)
@@ -43,3 +41,7 @@ Thunderbird checks for updates about once a day. To check right away, use **Chec
 This is a personal project and is not affiliated with Catppuccin or Mozilla.
 
 Everything else is under the [MIT licence](LICENSE).
+
+If this helped you out, a coffee is always appreciated 😄
+
+<a href="https://www.buymeacoffee.com/ayydany"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" width="217" height="60"></a>

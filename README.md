@@ -1,5 +1,7 @@
 # Thunderbird Catppuccin
 
+[![Buy me a coffee](https://img.shields.io/badge/Buy_me_a_coffee-cba6f7?logo=buymeacoffee&logoColor=1e1e2e)](https://buymeacoffee.com/ayydany)
+
 Catppuccin Mocha Mauve for Thunderbird, with rounded shapes like Firefox's.
 
 ![Thunderbird with the theme and rounded tabs, search bar and message cards](assets/screenshot.png)

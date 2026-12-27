@@ -32,6 +32,12 @@ Once the change is on `main`, a workflow (`.github/workflows/release.yml`) publi
 
 Thunderbird checks for updates about once a day. To check right away, use **Check for Updates** in the gear menu. Updates only work while this repository is public, because Thunderbird downloads them without signing in.
 
+## Support
+
+If this helped you out, a coffee is always appreciated.
+
+<a href="https://www.buymeacoffee.com/ayydany"><img src="https://raw.githubusercontent.com/ayydany/ayydany/main/assets/buy-me-a-coffee.svg" alt="Buy Me a Coffee" width="140" align="middle"></a> <a href="https://ko-fi.com/ayydany"><img src="https://storage.ko-fi.com/cdn/kofi5.png?v=6" alt="Buy Me a Coffee at ko-fi.com" width="140" align="middle"></a>
+
 ## Credits
 
 - [Catppuccin](https://github.com/catppuccin/catppuccin) for the colour palette.
@@ -41,7 +47,3 @@ Thunderbird checks for updates about once a day. To check right away, use **Chec
 This is a personal project and is not affiliated with Catppuccin or Mozilla.
 
 Everything else is under the [MIT licence](LICENSE).
-
-If this helped you out, a coffee is always appreciated.
-
-<a href="https://www.buymeacoffee.com/ayydany"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" width="140" align="middle"></a> <a href="https://ko-fi.com/ayydany"><img src="https://storage.ko-fi.com/cdn/kofi5.png?v=6" alt="Buy Me a Coffee at ko-fi.com" width="140" align="middle"></a>

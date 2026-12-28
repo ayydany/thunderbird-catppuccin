@@ -26,7 +26,7 @@ Tested on Thunderbird 162 on Linux.
 1. Edit the files in `theme/` or `extension/`.
 2. Raise `version` in that folder's `manifest.json`.
 3. Run `./build.py`.
-4. Commit everything, including `dist/` and `updates.json`, and push to `main`.
+4. Commit everything, including `dist/` and `updates.json`, on a branch and open a pull request. It can be merged once CI passes.
 
 Once the change is on `main`, a workflow (`.github/workflows/release.yml`) publishes a GitHub release for each add-on with a new version, tagged `theme-vX.Y.Z` or `extension-vX.Y.Z`, with the `.xpi` attached. Installed copies don't use those releases: they update from `updates.json` and `dist/` on `main`.
 

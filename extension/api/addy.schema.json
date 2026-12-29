@@ -1,0 +1,6 @@
+[
+  {
+    "namespace": "addyHeader",
+    "description": "Shows the original sender of mail forwarded by addy.io. Has no callable functions."
+  }
+]

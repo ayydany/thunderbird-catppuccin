@@ -11,6 +11,12 @@ There are two add-ons, and Thunderbird keeps both up to date from this repositor
 
 The tweaks also theme the popup and settings of [Quick Folder Move](https://addons.thunderbird.net/thunderbird/addon/quick-folder-move/), if you have it. An update to that extension could break its styles; tested with 3.3.0.
 
+### addy.io
+
+For mail forwarded by [addy.io](https://addy.io), the message header shows the original sender with the alias next to it, and hides the encoded Reply-To address. Only the display changes: replies still go through your alias.
+
+Any sender can fake addy.io's headers, so this only works on alias domains you trust. addy.io's `anonaddy.com`, `anonaddy.me` and `addymail.com` are built in. For your own domain, open **Settings > General > Config Editor** and create the string `extensions.catppuccin-tweaks.addyDomains` with your domains, separated by commas. Subdomains are included.
+
 ## Install
 
 1. Download [`theme.xpi`](dist/theme.xpi) and [`extension.xpi`](dist/extension.xpi).

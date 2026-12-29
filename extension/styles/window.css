@@ -125,4 +125,14 @@
       color: #cba6f7 !important;
     }
   }
+
+  /* The alias an addy.io message came through, added by api/addy.js */
+  .addy-alias {
+    background-color: #313244 !important;
+    border-radius: 100px !important;
+    color: #a6adc8 !important;
+    font-size: 90% !important;
+    display: inline-block !important;
+    padding: 1px 8px !important;
+  }
 }

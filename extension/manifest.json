@@ -1,8 +1,8 @@
 {
   "manifest_version": 2,
   "name": "Catppuccin tweaks",
-  "version": "1.0.4",
-  "description": "Catppuccin colours for menus, settings pages and message cards, with Firefox-style rounded shapes.",
+  "version": "1.1.0",
+  "description": "Catppuccin colours for menus, settings pages and message cards, with Firefox-style rounded shapes and clearer senders for addy.io aliases.",
   "applications": {
     "gecko": {
       "id": "catppuccin-tweaks@ayydany.com",
@@ -23,6 +23,23 @@
           ]
         ],
         "script": "api/styles.js",
+        "events": [
+          "startup"
+        ]
+      }
+    },
+    "addyHeader": {
+      "schema": "api/addy.schema.json",
+      "parent": {
+        "scopes": [
+          "addon_parent"
+        ],
+        "paths": [
+          [
+            "addyHeader"
+          ]
+        ],
+        "script": "api/addy.js",
         "events": [
           "startup"
         ]

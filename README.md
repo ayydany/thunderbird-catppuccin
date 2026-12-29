@@ -7,9 +7,32 @@ Catppuccin Mocha Mauve for Thunderbird, with rounded shapes like Firefox's.
 There are two add-ons, and Thunderbird keeps both up to date from this repository:
 
 - **Theme** (`theme/`): the official Catppuccin theme, plus a colour it misses for the bar above the message list.
-- **Tweaks** (`extension/`): colours for menus, message cards and the settings pages, which the theme can't fully reach, plus Firefox-style tabs and search bars and chip-style message buttons.
+- **Tweaks** (`extension/`): colours for menus, message cards and the settings pages, which the theme can't fully reach, plus Firefox-style tabs and search bars and chip-style message buttons. They also show the [original sender of addy.io mail](#addyio-senders).
 
 The tweaks also theme the popup and settings of [Quick Folder Move](https://addons.thunderbird.net/thunderbird/addon/quick-folder-move/), if you have it. An update to that extension could break its styles; tested with 3.3.0.
+
+## addy.io senders
+
+[addy.io](https://addy.io) replaces the sender's address when it forwards mail to you. The tweaks put the original sender back in the message header and show the alias next to it:
+
+| | Without the tweaks | With the tweaks |
+| --- | --- | --- |
+| Name | Shop Team 'info at shop.example' | Shop Team |
+| Address | alias@anonaddy.me | info@shop.example `via alias@anonaddy.me` |
+| Reply to | alias+info=shop.example@anonaddy.me | Hidden |
+
+Only the displayed text changes, so replies still go through your alias. Reply-To stays visible if it points to someone other than the sender, and a name saved in your address book is kept. The message list doesn't change: its sender format is set in addy.io, under **Settings > General > Update Display From Format**.
+
+### Use your own domain
+
+Any sender can fake addy.io's headers, so the tweaks only trust them on known alias domains. `anonaddy.com`, `anonaddy.me` and `addymail.com` work out of the box. To add your own:
+
+1. Open **Settings > General > Config Editor**.
+2. Create a string called `extensions.catppuccin-tweaks.addyDomains`.
+3. Set it to your alias domains, separated by commas, such as `alias.example.com, example.org`. Subdomains are included.
+4. Open another message and come back to see the change.
+
+Other mail looks the same as before, and other alias services aren't supported. To see the unchanged header, choose **View > Headers > All**.
 
 ## Install
 

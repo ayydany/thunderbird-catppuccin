@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "Catppuccin tweaks",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Catppuccin colours for menus, settings pages and message cards, with Firefox-style rounded shapes and clearer senders for addy.io aliases.",
   "applications": {
     "gecko": {
@@ -9,6 +9,9 @@
       "strict_min_version": "162.0",
       "update_url": "https://raw.githubusercontent.com/ayydany/thunderbird-catppuccin/main/updates.json"
     }
+  },
+  "options_ui": {
+    "page": "options/options.html"
   },
   "experiment_apis": {
     "catppuccinStyles": {

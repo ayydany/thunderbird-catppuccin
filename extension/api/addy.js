@@ -1,17 +1,22 @@
 "use strict";
 
+Cu.importGlobalProperties(["URL"]);
+
 const { MailServices } = ChromeUtils.importESModule(
   "resource:///modules/MailServices.sys.mjs"
 );
 
 const MESSAGE_URL = "about:message";
+const COMPOSE_URL =
+  "chrome://messenger/content/messengercompose/messengercompose.xhtml";
 const HEADERS_PREF = "mailnews.headers.extraAddonHeaders";
 const DOMAINS_PREF = "extensions.catppuccin-tweaks.addyDomains";
 
 // addy.io's description of the sender, before it rewrote the From header.
 const ORIGINAL_FROM = "x-anonaddy-original-from-header";
 
-// Alias domains anyone can get from addy.io. Custom ones go in DOMAINS_PREF.
+// Alias domains anyone can get from addy.io. Keep options.html in step.
+// Custom ones go in DOMAINS_PREF.
 const SHARED_DOMAINS = ["anonaddy.com", "anonaddy.me", "addymail.com"];
 
 function parseAddress(value) {
@@ -21,10 +26,30 @@ function parseAddress(value) {
     : null;
 }
 
+function getCustomDomains() {
+  const domains = Services.prefs.getStringPref(DOMAINS_PREF, "").toLowerCase();
+  return domains.split(/[\s,]+/).filter(Boolean);
+}
+
+/** Returns a bare domain, or null if it isn't one or is a suffix like co.uk. */
+function cleanDomain(value) {
+  const domain = value.trim().toLowerCase().replace(/^(.*@|\*\.)/, "");
+  try {
+    const { hostname } = new URL(`http://${domain}`);
+    if (!/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(hostname) || /[/:?#]/.test(domain)) {
+      return null;
+    }
+    // Throws for IP addresses and public suffixes, which would trust anyone.
+    Services.eTLD.getBaseDomainFromHost(hostname);
+    return hostname;
+  } catch {
+    return null;
+  }
+}
+
 /** Any sender can add addy.io's headers, so only believe them on alias domains. */
 function isAliasDomain(domain) {
-  const custom = Services.prefs.getStringPref(DOMAINS_PREF, "").toLowerCase();
-  return [...SHARED_DOMAINS, ...custom.split(/[\s,]+/).filter(Boolean)].some(
+  return [...SHARED_DOMAINS, ...getCustomDomains()].some(
     known => domain == known || domain.endsWith(`.${known}`)
   );
 }
@@ -103,9 +128,33 @@ function updateHeader(window) {
   }
 }
 
+/** Splits alias+sender=example.com@domain, or returns null for any other address. */
+function readReplyAddress(address) {
+  const [, alias, user, host, domain] =
+    address?.match(/^([^+@]+)\+(.+)=([^=@]+)@([^@]+)$/) ?? [];
+  return domain && isAliasDomain(domain.toLowerCase())
+    ? { email: `${user}@${host}`, alias: `${alias}@${domain}` }
+    : null;
+}
+
+/** Only changes the label. Thunderbird sends to the pill's fullAddress. */
+function labelPill(pill) {
+  const reply = readReplyAddress(pill.emailAddress);
+  if (!reply) {
+    return;
+  }
+  const { email, alias } = reply;
+  const sender = pill.displayName ? `${pill.displayName} <${email}>` : email;
+  const label = `${sender} via ${alias}`;
+  if (pill.label != label) {
+    pill.label = label;
+  }
+}
+
 this.addyHeader = class extends ExtensionAPI {
   onStartup() {
     this.listeners = new Map();
+    this.composeObservers = new Map();
     this.setHeaderRequested(true);
     Services.obs.addObserver(this, "chrome-document-loaded");
     for (const window of Services.wm.getEnumerator(null)) {
@@ -124,8 +173,13 @@ this.addyHeader = class extends ExtensionAPI {
   }
 
   attach(window) {
+    const url = window.document.documentURI.split(/[?#]/)[0];
+    if (url == COMPOSE_URL) {
+      this.attachCompose(window);
+      return;
+    }
     if (
-      window.document.documentURI.split(/[?#]/)[0] != MESSAGE_URL ||
+      url != MESSAGE_URL ||
       !window.gMessageListeners ||
       this.listeners.has(window)
     ) {
@@ -147,6 +201,30 @@ this.addyHeader = class extends ExtensionAPI {
     window.addEventListener("unload", () => this.listeners?.delete(window), {
       once: true,
     });
+  }
+
+  attachCompose(window) {
+    const recipients = window.document.getElementById("recipientsContainer");
+    if (!recipients || this.composeObservers.has(window)) {
+      return;
+    }
+    const update = () => {
+      for (const pill of recipients.getElementsByTagName("mail-address-pill")) {
+        labelPill(pill);
+      }
+    };
+    // Pills come and go, and editing one resets its label.
+    const observer = new window.MutationObserver(update);
+    observer.observe(recipients, {
+      attributeFilter: ["label"],
+      childList: true,
+      subtree: true,
+    });
+    this.composeObservers.set(window, observer);
+    window.addEventListener("unload", () => this.composeObservers?.delete(window), {
+      once: true,
+    });
+    update();
   }
 
   /** Thunderbird only passes on uncommon headers that are listed in this pref. */
@@ -173,11 +251,33 @@ this.addyHeader = class extends ExtensionAPI {
         window.gMessageListeners.splice(index, 1);
       }
     }
+    for (const [window, observer] of this.composeObservers) {
+      observer.disconnect();
+      for (const pill of window.document.querySelectorAll("mail-address-pill")) {
+        pill.label = pill.fullAddress;
+      }
+    }
     this.listeners = null;
+    this.composeObservers = null;
     this.setHeaderRequested(false);
   }
 
   getAPI() {
-    return { addyHeader: {} };
+    return {
+      addyHeader: {
+        async getDomains() {
+          return getCustomDomains();
+        },
+        async setDomains(values) {
+          const invalid = values.filter(value => !cleanDomain(value));
+          if (invalid.length) {
+            return { invalid };
+          }
+          const domains = [...new Set(values.map(cleanDomain))];
+          Services.prefs.setStringPref(DOMAINS_PREF, domains.join(", "));
+          return { domains };
+        },
+      },
+    };
   }
 };

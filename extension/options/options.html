@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Catppuccin tweaks</title>
+    <link rel="stylesheet" href="options.css" />
+    <script src="options.js" defer></script>
+  </head>
+  <body>
+    <form>
+      <h2>addy.io senders</h2>
+      <p id="help">
+        Mail forwarded through these domains shows its original sender. Add your
+        own alias domains, one per line. Subdomains are included.
+      </p>
+      <label for="domains">Your alias domains</label>
+      <textarea
+        id="domains"
+        rows="4"
+        spellcheck="false"
+        placeholder="alias.example.com"
+        aria-describedby="help builtin"
+      ></textarea>
+      <p id="builtin">
+        anonaddy.com, anonaddy.me and addymail.com always work. Only add domains
+        you use with addy.io, because mail from them could fake its sender.
+      </p>
+      <button type="submit">Save</button>
+      <span id="status" role="status"></span>
+    </form>
+  </body>
+</html>

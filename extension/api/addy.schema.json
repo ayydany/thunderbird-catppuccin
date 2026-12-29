@@ -1,6 +1,28 @@
 [
   {
     "namespace": "addyHeader",
-    "description": "Shows the original sender of mail forwarded by addy.io. Has no callable functions."
+    "description": "Shows the original sender of mail forwarded by addy.io.",
+    "functions": [
+      {
+        "name": "getDomains",
+        "type": "function",
+        "async": true,
+        "description": "Returns the user's own alias domains.",
+        "parameters": []
+      },
+      {
+        "name": "setDomains",
+        "type": "function",
+        "async": true,
+        "description": "Saves the alias domains and returns them cleaned up. Saves nothing if any are invalid, and returns those instead.",
+        "parameters": [
+          {
+            "name": "domains",
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        ]
+      }
+    ]
   }
 ]

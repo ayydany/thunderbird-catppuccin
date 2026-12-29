@@ -21,16 +21,17 @@ The tweaks also theme the popup and settings of [Quick Folder Move](https://addo
 | Address | alias@anonaddy.me | info@shop.example `via alias@anonaddy.me` |
 | Reply to | alias+info=shop.example@anonaddy.me | Hidden |
 
+When you reply, the address you write to reads `info@shop.example via alias@anonaddy.me` instead of the encoded one.
+
 Only the displayed text changes, so replies still go through your alias. Reply-To stays visible if it points to someone other than the sender, and a name saved in your address book is kept. The message list doesn't change: its sender format is set in addy.io, under **Settings > General > Update Display From Format**.
 
 ### Use your own domain
 
 Any sender can fake addy.io's headers, so the tweaks only trust them on known alias domains. `anonaddy.com`, `anonaddy.me` and `addymail.com` work out of the box. To add your own:
 
-1. Open **Settings > General > Config Editor**.
-2. Create a string called `extensions.catppuccin-tweaks.addyDomains`.
-3. Set it to your alias domains, separated by commas, such as `alias.example.com, example.org`. Subdomains are included.
-4. Open another message and come back to see the change.
+1. Open **Add-ons and Themes** and click the wrench next to **Catppuccin tweaks**.
+2. Enter your alias domains, one per line, and save. Subdomains are included.
+3. Open another message and come back to see the change.
 
 Other mail looks the same as before, and other alias services aren't supported. To see the unchanged header, choose **View > Headers > All**.
 

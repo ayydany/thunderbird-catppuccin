@@ -1,0 +1,78 @@
+/* Catppuccin Mocha Mauve, matching styles/settings.css */
+:root {
+  color-scheme: dark;
+  accent-color: #cba6f7;
+}
+
+body {
+  background-color: #181825;
+  color: #cdd6f4;
+  font: message-box;
+  line-height: 1.5;
+  margin: 0;
+  padding: 16px;
+}
+
+form {
+  max-width: 560px;
+}
+
+h2 {
+  font-size: 1.2em;
+  margin: 0;
+}
+
+p {
+  color: #a6adc8;
+  margin: 4px 0 12px;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+textarea {
+  background-color: #313244;
+  border: 1px solid #585b70;
+  border-radius: 10px;
+  box-sizing: border-box;
+  color: inherit;
+  font: inherit;
+  padding: 8px 12px;
+  resize: vertical;
+  width: 100%;
+}
+
+textarea::placeholder {
+  color: #a6adc8;
+}
+
+button {
+  background-color: #cba6f7;
+  border: 0;
+  border-radius: 10px;
+  color: #11111b;
+  font: inherit;
+  font-weight: 600;
+  padding: 6px 16px;
+}
+
+button:hover {
+  background-color: #d5b8f9;
+}
+
+:is(textarea, button):focus-visible {
+  outline: 2px solid #cba6f7;
+  outline-offset: 2px;
+}
+
+#status {
+  color: #a6e3a1;
+  margin-inline-start: 8px;
+}
+
+#status.error {
+  color: #f38ba8;
+}
